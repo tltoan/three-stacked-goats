@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createLeatherMaterials } from './leather-materials.js?v=7';
+import { journalStep } from './journal-animation.mjs?v=1';
 
 // An appearance model based on the photographed journal, not dimensioned CAD.
 const PAPER = { ivory: '#eeeadd', blue: '#274abb', black: '#242424' };
@@ -475,39 +476,56 @@ export function createJournalViewer(container, initialState = {}) {
   let state={leather:'brown',inserts:[{type:'sketch',color:'ivory'},{type:'lined',color:'ivory'},{type:'dotted',color:'ivory'}],activeInsert:0};
   let view='closed',disposed=false,active=true,requestId=0,lastTime=0,userMoved=false,width=1,height=1,cameraTween=true,fold=Math.PI,closureAmount=1,retentionAmount=1,pose;
   const goalCamera=new THREE.Vector3(),goalTarget=new THREE.Vector3(),emit=(name,detail)=>container.dispatchEvent(new CustomEvent(name,{detail}));
+  const velocities=new Map();
+  const snapValue=(_key,_current,target)=>target;
+  function clearCameraVelocity(){for(const key of velocities.keys())if(key.startsWith('camera.'))velocities.delete(key);}
+  function clearOrbitMomentum(){
+    const position=camera.position.clone(),target=controls.target.clone();
+    controls.enableDamping=false;controls.update();
+    camera.position.copy(position);controls.target.copy(target);controls.update();controls.enableDamping=true;
+  }
   function makePose(){
     const selected=Math.max(0,Math.min(2,state.activeInsert||0)),order=[selected,...[0,1,2].filter(i=>i!==selected)];
     if(view==='exploded')return{fold:.045,rootX:.8,rootY:0,rootZ:-.04,closure:0,positions:[[-3.15,-.13,1.6],[0,0,1.7],[3.15,.13,1.8]],angles:[0,0,0],coverZ:-.15,rotations:[-.035,0,.035]};
     if(view==='open')return{fold:.045,rootX:1.15,rootY:0,rootZ:-.025,closure:0,positions:inserts.map((_,i)=>{const rank=order.indexOf(i);return[-.48+rank*.24,rank*.055,.23-rank*.19];}),angles:inserts.map((_,i)=>i===selected?-Math.PI:0),coverZ:.082,rotations:inserts.map((_,i)=>i===selected?-.012:0)};
     return{fold:Math.PI,rootX:.08,rootY:0,rootZ:-.115,closure:1,positions:[[0,0,-.17],[.008,.008,0],[-.008,-.008,.17]],angles:[0,0,0],coverZ:.082,rotations:[.002,-.004,.003]};
   }
-  function applyPose(t){
-    fold=THREE.MathUtils.lerp(fold,pose.fold,t);wrap.update(fold);
-    root.position.x=THREE.MathUtils.lerp(root.position.x,pose.rootX,t);root.position.y=THREE.MathUtils.lerp(root.position.y,pose.rootY,t);root.rotation.z=THREE.MathUtils.lerp(root.rotation.z,pose.rootZ,t);
-    closureAmount=THREE.MathUtils.lerp(closureAmount,pose.closure,t);closureMaterial.opacity=closureAmount;closure.visible=closureAmount>.02;
+  function applyPose(step){
+    fold=step('fold',fold,pose.fold,.045,Math.PI);wrap.update(fold);
+    root.position.x=step('root.x',root.position.x,pose.rootX);root.position.y=step('root.y',root.position.y,pose.rootY);root.rotation.z=step('root.rz',root.rotation.z,pose.rootZ);
+    closureAmount=step('closure',closureAmount,pose.closure,0,1);closureMaterial.opacity=closureAmount;closure.visible=closureAmount>.02;
     spineDetails.update(fold);spineDetails.setClosure(closureAmount);
-    inserts.forEach((b,i)=>{b.group.position.lerp(new THREE.Vector3(...pose.positions[i]),t);b.group.rotation.z=THREE.MathUtils.lerp(b.group.rotation.z,pose.rotations[i],t);b.turn.rotation.y=THREE.MathUtils.lerp(b.turn.rotation.y,pose.angles[i],t);b.frontCover.position.z=THREE.MathUtils.lerp(b.frontCover.position.z,pose.coverZ,t);});
-    retentionAmount=THREE.MathUtils.lerp(retentionAmount,view==='exploded'?0:1,t);retainers.update(fold,retentionAmount);
+    inserts.forEach((b,i)=>{
+      for(const [j,axis] of ['x','y','z'].entries())b.group.position[axis]=step(`book${i}.${axis}`,b.group.position[axis],pose.positions[i][j]);
+      b.group.rotation.z=step(`book${i}.rz`,b.group.rotation.z,pose.rotations[i]);
+      b.turn.rotation.y=step(`book${i}.hinge`,b.turn.rotation.y,pose.angles[i],-Math.PI,0);
+      b.frontCover.position.z=step(`book${i}.cover`,b.frontCover.position.z,pose.coverZ);
+    });
+    retentionAmount=step('retention',retentionAmount,view==='exploded'?0:1,0,1);retainers.update(fold,retentionAmount);
   }
   function frameCamera(immediate=false){
     if(!pose)return;
     const previous={fold,root:root.position.clone(),rz:root.rotation.z,closure:closureAmount,retention:retentionAmount,books:inserts.map(b=>({p:b.group.position.clone(),r:b.group.rotation.z,a:b.turn.rotation.y,c:b.frontCover.position.z}))};
-    applyPose(1);root.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(root);
+    applyPose(snapValue);root.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(root);
     fold=previous.fold;wrap.update(fold,true);root.position.copy(previous.root);root.rotation.z=previous.rz;closureAmount=previous.closure;closureMaterial.opacity=closureAmount;closure.visible=closureAmount>.02;spineDetails.update(fold,true);spineDetails.setClosure(closureAmount);
     inserts.forEach((b,i)=>{const p=previous.books[i];b.group.position.copy(p.p);b.group.rotation.z=p.r;b.turn.rotation.y=p.a;b.frontCover.position.z=p.c;});retentionAmount=previous.retention;retainers.update(fold,retentionAmount);root.updateMatrixWorld(true);
     const direction=(view==='closed'?new THREE.Vector3(3.25,1.5,9.7):new THREE.Vector3(.65,1.65,10)).normalize(),right=new THREE.Vector3(direction.z,0,-direction.x).normalize(),up=new THREE.Vector3().crossVectors(direction,right).normalize(),center=bounds.getCenter(new THREE.Vector3());
     const tangent=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),aspect=width/height;let distance=0;
     for(const x of[bounds.min.x,bounds.max.x])for(const y of[bounds.min.y,bounds.max.y])for(const z of[bounds.min.z,bounds.max.z]){const v=new THREE.Vector3(x,y,z).sub(center),d=v.dot(direction);distance=Math.max(distance,Math.abs(v.dot(right))/(tangent*aspect)+d,Math.abs(v.dot(up))/tangent+d);}
     distance*=view==='closed'?(width<500?1.22:1.16):1.12;goalTarget.copy(center);goalCamera.copy(direction).multiplyScalar(distance).add(center);cameraTween=true;
-    if(immediate){camera.position.copy(goalCamera);controls.target.copy(goalTarget);controls.update();cameraTween=false;}
+    if(immediate){camera.position.copy(goalCamera);controls.target.copy(goalTarget);controls.update();cameraTween=false;clearCameraVelocity();}
   }
-  function updatePose(resetCamera=false,immediate=false){pose=makePose();if(resetCamera)frameCamera(immediate);if(immediate)applyPose(1);}
+  function updatePose(resetCamera=false,immediate=false){
+    pose=makePose();
+    if(resetCamera){clearOrbitMomentum();frameCamera(immediate);}
+    if(immediate){applyPose(snapValue);velocities.clear();}
+  }
   function setState(next={}){
     state={...state,...next,inserts:next.inserts?next.inserts.map((p,i)=>({...state.inserts[i],...p})):state.inserts};materials.setColor(state.leather);
     inserts.forEach((b,i)=>{const p=state.inserts[i]||{type:'sketch',color:'ivory'};b.pageMat.map=paperMap(p.type,p.color);b.pageMat.needsUpdate=true;b.edgeMat.color.set(PAPER[p.color]||PAPER.ivory);b.lineM.color.set(PAPER[p.color]||PAPER.ivory).multiplyScalar(p.color==='ivory'?.72:1.4);});
     updatePose(view==='open'&&!userMoved,media.matches);
   }
-  function setView(next){if(!['closed','open','exploded'].includes(next))return;setDetailVisible(false);view=next;userMoved=false;updatePose(true,media.matches);emit('journal-view',{view});}
+  function setView(next){if(!['closed','open','exploded'].includes(next)||next===view)return;setDetailVisible(false);view=next;userMoved=false;updatePose(true,media.matches);emit('journal-view',{view});}
   function reset(){detailDismissed=false;userMoved=false;updatePose(true,media.matches);}
   function resize(){const r=container.getBoundingClientRect();width=Math.max(1,r.width);height=Math.max(1,r.height);renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();if(!userMoved)frameCamera(true);}
   function updateDimensions(){
@@ -562,11 +580,33 @@ export function createJournalViewer(container, initialState = {}) {
     detailRenderer.render(scene,detailCamera);
     scene.environment=env.texture;
   }
-  const onStart=()=>{cameraTween=false;userMoved=true;};controls.addEventListener('start',onStart);
+  const onStart=()=>{cameraTween=false;clearCameraVelocity();userMoved=true;};controls.addEventListener('start',onStart);
   const onKey=event=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)||![container,renderer.domElement].includes(event.target))return;event.preventDefault();onStart();const s=new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));if(event.key==='ArrowLeft')s.theta-=.13;if(event.key==='ArrowRight')s.theta+=.13;if(event.key==='ArrowUp')s.phi=Math.max(.25,s.phi-.13);if(event.key==='ArrowDown')s.phi=Math.min(Math.PI-.25,s.phi+.13);camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(s));controls.update();};container.addEventListener('keydown',onKey);
   const onLost=e=>{e.preventDefault();emit('journal-error',new Error('The graphics context was lost. Reload to restore the journal.'));};renderer.domElement.addEventListener('webglcontextlost',onLost);
   const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(container);const observer=new IntersectionObserver(entries=>{active=entries[0].isIntersecting;},{rootMargin:'150px'});observer.observe(container);
-  function animate(time){if(disposed)return;requestId=requestAnimationFrame(animate);if(!active||time-lastTime<22)return;const delta=Math.min((time-lastTime)/1000||.024,.08);lastTime=time;const t=media.matches?1:1-Math.exp(-delta*7.5);applyPose(t);if(cameraTween){camera.position.lerp(goalCamera,t);controls.target.lerp(goalTarget,t);if(camera.position.distanceTo(goalCamera)<.002)cameraTween=false;}controls.update();updateDimensions();renderer.render(scene,camera);
+  function animate(time){
+    if(disposed)return;requestId=requestAnimationFrame(animate);
+    if(!active){lastTime=0;return;}
+    const delta=lastTime?Math.min((time-lastTime)/1000,.06):1/60;lastTime=time;
+    let moving=false,cameraMoving=false;
+    const step=(key,current,target,min=-Infinity,max=Infinity)=>{
+      const next=media.matches?{position:target,velocity:0}:journalStep(current,velocities.get(key)||0,target,delta,min,max);
+      velocities.set(key,next.velocity);
+      if(next.position!==target||next.velocity!==0){moving=true;if(key.startsWith('camera.'))cameraMoving=true;}
+      return next.position;
+    };
+    applyPose(step);
+    if(cameraTween){
+      for(const axis of ['x','y','z']){
+        camera.position[axis]=step(`camera.position.${axis}`,camera.position[axis],goalCamera[axis]);
+        controls.target[axis]=step(`camera.target.${axis}`,controls.target[axis],goalTarget[axis]);
+      }
+      cameraTween=cameraMoving;
+    }
+    controls.update();updateDimensions();renderer.render(scene,camera);
+    const motion=moving?'transitioning':'idle';
+    if(container.dataset.motion!==motion){container.dataset.motion=motion;container.setAttribute('aria-busy',String(moving));}
+    container.dataset.view=view;
     const showDetail=!detailDismissed&&view==='closed'&&Math.abs(fold-Math.PI)<.025;
     if(showDetail)renderDetail();
     setDetailVisible(showDetail);
