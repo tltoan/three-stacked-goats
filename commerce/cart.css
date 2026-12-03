@@ -1,0 +1,38 @@
+.journal-site .site-header .cart-toggle{position:absolute;right:var(--nav-gutter);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:9px;min-height:44px;padding:9px 0 9px 12px;font-size:13px}
+.cart-toggle span{min-width:24px;height:24px;border:1px solid #dededb;display:grid;place-items:center;font-size:11px}
+.combination .purchase-note{font-size:11px;line-height:1.65;color:var(--muted);margin-top:12px}
+.combination .download-selection{margin-top:12px;padding:4px 0;font-size:11px;text-decoration:underline;text-underline-offset:3px}
+.cart-open{overflow:hidden}
+.cart-dialog{position:fixed;inset:0 0 0 auto;margin:0;width:min(540px,100%);height:100dvh;max-height:100dvh;max-width:100%;border:0;padding:0;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.cart-dialog::backdrop{background:rgba(24,23,21,.28)}
+.cart-shell{min-height:100%;display:flex;flex-direction:column;padding:28px 32px}
+.cart-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:24px;border-bottom:1px solid #dededb}
+.cart-heading h2{font-size:34px}
+.cart-close{display:grid;place-items:center;width:44px;height:44px;font-size:28px;font-weight:300}
+.cart-dispatch{font-size:12px;line-height:1.7;color:var(--muted);margin:20px 0}
+.cart-items{list-style:none;padding:0;margin:0}
+.cart-line{padding:24px 0;border-bottom:1px solid #dededb}
+.cart-line-heading{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.cart-line h3{font-size:24px}
+.cart-remove{font-size:11px;text-decoration:underline;text-underline-offset:3px;padding:10px 0}
+.cart-cover{font-size:12px;margin-top:8px;color:var(--muted)}
+.cart-books{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}
+.cart-books li{display:grid;grid-template-columns:12px 54px 1fr;gap:10px;align-items:center;font-size:12px}
+.cart-swatch{width:12px;height:16px;display:block}
+.cart-swatch.ivory{background:var(--ivory)}.cart-swatch.blue{background:var(--blue-paper)}.cart-swatch.black{background:var(--black-paper)}
+.cart-line-bottom{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.cart-quantity{display:flex;align-items:center;gap:14px;border:1px solid #dededb}
+.cart-quantity button{width:38px;height:38px;font-size:20px}
+.cart-dialog button:disabled{opacity:.45;cursor:default}
+.cart-dialog .cart-quantity span{min-width:20px;text-align:center}
+.cart-footer{margin-top:auto;padding-top:28px}
+.cart-total{display:flex;justify-content:space-between;gap:20px;font-size:14px}
+.cart-total strong{font-weight:500}
+.cart-tax-note,.cart-storage-note{font-size:11px;color:var(--muted);line-height:1.65;margin-top:12px}
+.cart-error,.cart-unavailable{font-size:12px;line-height:1.65;color:#9b3924;margin-top:16px}
+.cart-error:empty{display:none}
+.cart-checkout{margin-top:20px;width:100%;justify-content:center;font-size:13px}
+.cart-continue{display:block;width:100%;min-height:44px;margin-top:12px;font-size:12px;text-decoration:underline;text-underline-offset:4px}
+.cart-empty{padding:36px 0;font-size:14px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:700px){.cart-shell{padding:22px 24px}.cart-heading h2{font-size:30px}.cart-line h3{font-size:22px}.cart-books li{font-size:11px;grid-template-columns:12px 47px 1fr;gap:8px}.journal-site .site-header .cart-toggle{font-size:11px;gap:5px}}

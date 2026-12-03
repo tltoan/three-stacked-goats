@@ -1,6 +1,7 @@
 # Three Stacked Goats
 
-Interactive leather journal mockup with a Three.js configurator and animated logo introduction.
+Interactive leather journal website with a Three.js configurator, refill packs,
+and a Shopify hosted checkout integration.
 
 Production domain: https://threestackedgoats.com/
 
@@ -24,8 +25,10 @@ Each 5 × 4 inch kraft booklet independently supports Blank, Lined, or Dotted
 paper in Ivory, Blue, or Black. Selecting a book unties the pack, separates the booklets, and opens all
 three before framing the selected spread at a readable size. The thumbnail row
 switches between individual books on desktop and mobile. The Tied pack control closes and reties them. Choices are saved locally under `3sg-refill-pack-v1`, separately from the
-journal configuration. The Save button downloads the selection; it does not
-submit an order or take payment.
+journal configuration. Add to cart captures each booklet's type and color on
+its own Shopify order item. The secondary Download action only saves a text
+copy; it does not place an order. See [commerce/README.md](commerce/README.md)
+for store configuration, verification, and remaining merchant launch setup.
 
 `refill/app.js` connects the shared site controls to `refill/viewer.js`. The viewer
 loads as the product approaches the viewport. Its charcoal cotton tie animation
@@ -38,3 +41,6 @@ saved-state validation, migration of older ivory packs, exports, and the $10 pac
 separate before opening, and that the final spreads do not overlap.
 Run `node scripts/check-refill-slide.mjs` to check camera easing, rapid selection
 changes, and consistent motion across frame rates.
+
+Run `node scripts/check-commerce.mjs` to verify all 2,916 product combinations,
+cart persistence, and Shopify checkout property handling.

@@ -32,6 +32,11 @@ $$('[data-view]').forEach(el=>el.addEventListener('click',()=>changeView(el.data
 $('#reset-view').addEventListener('click',()=>{viewer?.reset();changeView('closed');notify('View reset. Your paper choices are kept.');});
 $('#save-config')?.addEventListener('click',()=>{const text=['THREE STACKED GOATS','Your journal concept','',`Leather cover: ${LABELS[state.leather]}`,...state.inserts.map((b,i)=>`Book ${i+1}: ${LABELS[b.type]} / ${PAPER_LABELS[b.color]} paper`),'','Closed size: 5 in tall x 4 in wide (127 x 101.6 mm).','Capacity: three replaceable books.','Status: product concept, not an order.','Model proportions, material finish, paper weights, page counts, ruling/dots, attachment and writing compatibility require physical samples.','',`Reopen this combination: ${new URL('./',location.href).href}?${configurationParams()}`].join('\n');const blob=new Blob([text],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='three-stacked-goats-combination.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Your combination has been downloaded.');});
 render();
+if(document.getElementById('add-journal')){
+  const {bindPurchase}=await import('./commerce/cart.js');
+  const refreshPurchase=bindPurchase(document.getElementById('add-journal'),()=>({product:'journal',cover:state.leather,books:state.inserts.map(book=>({...book})),quantity:1}));
+  document.querySelectorAll('[data-leather]').forEach(button=>button.addEventListener('click',refreshPurchase));
+}
 const container=$('#journal-viewer');
 function failModel(){
   container.classList.remove('model-ready');

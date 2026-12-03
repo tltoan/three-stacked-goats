@@ -1,4 +1,5 @@
 import {PAPER_TYPES,PAPER_COLORS,PACK_PRICE,STORAGE_KEY,freshPack,validPack,setPaper,setColor,packText} from './config-state.mjs?v=2';
+import {bindPurchase} from '../commerce/cart.js';
 
 const scope=document.getElementById('refills');
 const $=selector=>scope.querySelector(selector),$$=selector=>[...scope.querySelectorAll(selector)];
@@ -87,6 +88,8 @@ $('#save-refill').addEventListener('click',()=>{
   announce('Your refill pack selection has been downloaded.');$('#refill-save-note').textContent='Your combination has been downloaded.';
 });
 render();
+const refreshPurchase=bindPurchase(document.getElementById('add-refill'),()=>({product:'refill',books:state.books.map((type,i)=>({type,color:state.colors[i]})),quantity:1}));
+listeners.add(refreshPurchase);
 const configurator={getState:snapshot,selectFromModel,subscribe(listener){listeners.add(listener);return()=>listeners.delete(listener);}};
 // Keep the third WebGL scene dormant until the refill product is close to view.
 const observer=new IntersectionObserver(entries=>{

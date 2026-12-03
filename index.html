@@ -7,6 +7,7 @@
   <meta name="description" content="A passport size leather cased journal, with three refillable books.">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css?v=48">
+  <link rel="stylesheet" href="./commerce/cart.css?v=1">
   <link rel="stylesheet" href="./journal-pages/journal.css?v=1">
   <link rel="preload" href="./journal-pages/assets/open-journal.png" as="image">
   <link rel="preload" href="./journal-pages/assets/closed-journal.png" as="image" fetchpriority="high">
@@ -17,8 +18,8 @@
   <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro-pending");</script>
   <script type="module" src="./intro.js?v=6"></script>
   <script type="module" src="./home.js?v=4"></script>
-  <script type="module" src="./app.js?v=37"></script>
-  <script type="module" src="./refill/app.js?v=8"></script>
+  <script type="module" src="./app.js?v=38"></script>
+  <script type="module" src="./refill/app.js?v=9"></script>
 </head>
 <body class="journal-site">
   <div class="logo-intro" id="logo-intro" role="dialog" aria-modal="true" aria-label="Three Stacked Goats introduction" tabindex="-1">
@@ -33,6 +34,7 @@
       <span class="wordmark-stacked" aria-hidden="true">Stacked</span>
       <span class="wordmark-three" aria-hidden="true">3</span>
     </a>
+    <button class="cart-toggle" type="button" data-open-cart aria-label="Open cart, 0 items" aria-haspopup="dialog" aria-controls="cart-dialog">Cart <span data-cart-count>0</span></button>
   </header>
   <main>
     <section class="journal-pages journal-hero" data-journal-pages data-homepage data-defer-opening aria-label="Explore the Three Stacked Goats journal">
@@ -69,7 +71,7 @@
       <section class="configurator" id="build">
         <h2>Make it yours</h2>
         <p>Each book its own purpose.</p>
-        <p class="product-price journal-price"><span>leather cover + three books</span><strong>$59</strong></p>
+        <p class="product-price journal-price"><span>leather cover + three books</span><strong data-journal-price>$59</strong></p>
         <fieldset class="leather-field"><legend><span class="cover-label">cover color</span><span id="cover-name">Brown</span></legend><div class="leather-options" role="group" aria-label="Leather color">
           <button class="leather-choice" data-leather="brown" aria-pressed="true"><span class="leather-sample brown"><img class="check" src="./assets/figma/imgSelectedCheck.svg" width="24" height="24" alt=""></span><span>Brown</span></button>
           <button class="leather-choice" data-leather="black" aria-pressed="false"><span class="leather-sample black"><img class="check" src="./assets/figma/imgSelectedCheck.svg" width="24" height="24" alt=""></span><span>Black</span></button>
@@ -94,7 +96,7 @@
           </div></fieldset>
           <div class="paper-preview-wrap"><canvas id="paper-preview" width="400" height="500" role="img" aria-label="Preview of ivory sketch paper"></canvas><div><h3 id="paper-title">For my artists.</h3><p id="paper-description">blank pages for sketches, loose thoughts, and ideas that don’t fit on a line.</p></div></div>
         </div>
-        <a class="mobile-preview-link" href="#model-stage">View your journal in 3D ↑</a><div class="combination"><h3>Your combination</h3><p id="combination-cover">Brown leather cover</p><ol id="combination-books"></ol></div>
+        <a class="mobile-preview-link" href="#model-stage">View your journal in 3D ↑</a><div class="combination"><h3>Your combination</h3><p id="combination-cover">Brown leather cover</p><ol id="combination-books"></ol><button class="button primary" id="add-journal" type="button">Add to cart — $59</button><p class="purchase-note">Hand assembled to order. Ships within 2–3 weeks of purchase. Delivery time is additional.</p></div>
       </section>
       <section class="paper-story" id="paper"><h2>A page for every part<br>of the day.</h2><p>to write, draw, and work it out.</p><div class="paper-story-list"><div><h3>Sketch</h3><p>Unprinted space for marks, drawings, and whatever comes next.</p></div><div><h3>Lined</h3><p>A familiar rhythm for daily entries and longer thoughts.</p></div><div><h3>Dotted</h3><p>A little structure for lists, layouts, and plans taking shape.</p></div></div></section>
     </div>
@@ -139,7 +141,7 @@
           <div class="paper-preview-wrap"><canvas id="refill-paper-preview" width="400" height="500" role="img" aria-label="Blank ivory paper preview for Book 1"></canvas><div><h3 id="refill-paper-title">For my artists.</h3><p id="refill-paper-description">Open space for sketches, loose thoughts, and whatever comes next.</p></div></div>
         </div>
         <a class="mobile-preview-link" href="#refill-model-stage">View your refill pack in 3D ↑</a>
-        <div class="combination"><h3>Your refill pack</h3><p>Three books · <span data-refill-price>$10</span></p><ol id="refill-summary"></ol><button class="button primary" id="save-refill">Save your combination <span aria-hidden="true">↓</span></button><p class="save-note" id="refill-save-note">Your choices stay saved on this device.</p></div>
+        <div class="combination"><h3>Your refill pack</h3><p>Three books · <span data-refill-price>$10</span></p><ol id="refill-summary"></ol><button class="button primary" id="add-refill" type="button">Add to cart — $10</button><p class="purchase-note">Hand assembled to order. Ships within 2–3 weeks of purchase. Delivery time is additional.</p><button class="download-selection" id="save-refill" type="button">Download your combination ↓</button><p class="save-note" id="refill-save-note">Your choices stay saved on this device.</p></div>
         <p class="sr-only" id="refill-selection-status" role="status" aria-live="polite"></p>
       </section>
     </section>
@@ -154,10 +156,27 @@
       </div>
       <p class="note photo-note">photos from my first sample, and my personal book.</p>
     </section>
-    <section class="faq"><h2>Some common questions</h2><div class="faq-items"><details><summary>Can I order one yet?<span aria-hidden="true">+</span></summary><p>Yess, you can pre-order. The 3D model shows what the product looks like, and I’ve included pictures of the final samples. Shipments will roll out after New Year’s.</p></details><details><summary>How small is the journal?<span aria-hidden="true">+</span></summary><p>As small as a passport, 5in x 4in. Made to be able to fit inside your pocket.</p></details><details><summary>Can all three books be different?<span aria-hidden="true">+</span></summary><p>Yurppppp, made for the multi-talented and faceted peeps out there.</p></details><details><summary>What is the cover made from?<span aria-hidden="true">+</span></summary><p>the cover is made from cowhide leather</p></details></div></section>
+    <section class="faq"><h2>Some common questions</h2><div class="faq-items"><details><summary>Can I order one yet?<span aria-hidden="true">+</span></summary><p>Yess, you can pre-order. The 3D model shows what the product looks like, and I’ve included pictures of the final samples. Each journal is hand assembled and ships within 2–3 weeks of purchase. Delivery time is additional.</p></details><details><summary>How small is the journal?<span aria-hidden="true">+</span></summary><p>As small as a passport, 5in x 4in. Made to be able to fit inside your pocket.</p></details><details><summary>Can all three books be different?<span aria-hidden="true">+</span></summary><p>Yurppppp, made for the multi-talented and faceted peeps out there.</p></details><details><summary>What is the cover made from?<span aria-hidden="true">+</span></summary><p>the cover is made from cowhide leather</p></details></div></section>
   </main>
   <footer><a href="#" class="footer-brand" aria-label="Back to top">three stacked goats</a><div><span>© 2026 Three Stacked Goats.</span></div></footer>
   <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="cart-dialog" class="cart-dialog" aria-labelledby="cart-title" aria-describedby="cart-dispatch">
+    <div class="cart-shell">
+      <div class="cart-heading"><h2 id="cart-title">Your stack</h2><button class="cart-close" id="cart-close" type="button" aria-label="Close cart">×</button></div>
+      <p class="cart-dispatch" id="cart-dispatch"></p>
+      <p class="cart-empty" id="cart-empty">Your cart is empty. Build a journal or choose a fresh stack below.</p>
+      <ol class="cart-items" id="cart-items" aria-label="Your configured products"></ol>
+      <div class="cart-footer" id="cart-footer" hidden>
+        <p class="cart-total"><span>Subtotal</span><strong id="cart-subtotal">$0 USD</strong></p>
+        <p class="cart-tax-note">Shipping and applicable taxes are calculated at checkout. International import charges may apply.</p>
+        <button id="cart-checkout" class="button primary cart-checkout" type="button">Continue to checkout</button>
+      </div>
+      <p class="cart-error" id="cart-error" role="alert"></p>
+      <button class="cart-continue" id="cart-continue" type="button">Continue exploring</button>
+      <p class="cart-storage-note" id="cart-storage-note"></p>
+    </div>
+  </dialog>
+  <p class="sr-only" id="cart-announcement" role="status" aria-live="polite"></p>
   <noscript><div class="noscript">Enable JavaScript to customize the 3D model. You can still read the concept and <a href="./manufacturer.html">open the maker brief</a>.</div></noscript>
   </div>
 </body>
