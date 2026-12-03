@@ -6,8 +6,8 @@
   <title>Three Stacked Goats — Keep your interests close</title>
   <meta name="description" content="A passport size leather cased journal, with three refillable books.">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=48">
-  <link rel="stylesheet" href="./commerce/cart.css?v=1">
+  <link rel="stylesheet" href="./style.css?v=49">
+  <link rel="stylesheet" href="./commerce/cart.css?v=2">
   <link rel="stylesheet" href="./journal-pages/journal.css?v=1">
   <link rel="preload" href="./journal-pages/assets/open-journal.png" as="image">
   <link rel="preload" href="./journal-pages/assets/closed-journal.png" as="image" fetchpriority="high">
@@ -158,7 +158,18 @@
     </section>
     <section class="faq"><h2>Some common questions</h2><div class="faq-items"><details><summary>Can I order one yet?<span aria-hidden="true">+</span></summary><p>Yess, you can pre-order. The 3D model shows what the product looks like, and I’ve included pictures of the final samples. Each journal is hand assembled and ships within 2–3 weeks of purchase. Delivery time is additional.</p></details><details><summary>How small is the journal?<span aria-hidden="true">+</span></summary><p>As small as a passport, 5in x 4in. Made to be able to fit inside your pocket.</p></details><details><summary>Can all three books be different?<span aria-hidden="true">+</span></summary><p>Yurppppp, made for the multi-talented and faceted peeps out there.</p></details><details><summary>What is the cover made from?<span aria-hidden="true">+</span></summary><p>the cover is made from cowhide leather</p></details></div></section>
   </main>
-  <footer><a href="#" class="footer-brand" aria-label="Back to top">three stacked goats</a><div><span>© 2026 Three Stacked Goats.</span></div></footer>
+  <footer>
+    <a href="#" class="footer-brand" aria-label="Back to top">three stacked goats</a>
+    <div class="footer-meta">
+      <span>© 2026 Three Stacked Goats.</span>
+      <nav class="footer-policies" aria-label="Store policies and support">
+        <a href="https://checkout.threestackedgoats.com/policies/shipping-policy">Shipping</a>
+        <a href="https://checkout.threestackedgoats.com/policies/refund-policy">Returns &amp; cancellations</a>
+        <a href="https://checkout.threestackedgoats.com/policies/privacy-policy">Privacy</a>
+        <a href="https://checkout.threestackedgoats.com/policies/contact-information">Contact</a>
+      </nav>
+    </div>
+  </footer>
   <div id="toast" role="status" aria-live="polite"></div>
   <dialog id="cart-dialog" class="cart-dialog" aria-labelledby="cart-title" aria-describedby="cart-dispatch">
     <div class="cart-shell">
@@ -168,7 +179,8 @@
       <ol class="cart-items" id="cart-items" aria-label="Your configured products"></ol>
       <div class="cart-footer" id="cart-footer" hidden>
         <p class="cart-total"><span>Subtotal</span><strong id="cart-subtotal">$0 USD</strong></p>
-        <p class="cart-tax-note">Shipping and applicable taxes are calculated at checkout. International import charges may apply.</p>
+        <p class="cart-tax-note">Currently shipping within the US. Shipping and applicable taxes are calculated at checkout.</p>
+        <p class="cart-policy-links"><a href="https://checkout.threestackedgoats.com/policies/shipping-policy">Shipping details</a><a href="https://checkout.threestackedgoats.com/policies/refund-policy">Returns &amp; cancellations</a></p>
         <button id="cart-checkout" class="button primary cart-checkout" type="button">Continue to checkout</button>
       </div>
       <p class="cart-error" id="cart-error" role="alert"></p>

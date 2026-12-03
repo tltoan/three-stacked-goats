@@ -26,6 +26,7 @@
 .cart-dialog button:disabled{opacity:.45;cursor:default}
 .cart-dialog .cart-quantity span{min-width:20px;text-align:center}
 .cart-footer{margin-top:auto;padding-top:28px}
+.cart-policy-links{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0 14px;font-size:11px;line-height:1.6}.cart-policy-links a{display:inline-flex;align-items:center;min-height:32px;text-decoration:underline;text-underline-offset:3px}
 .cart-total{display:flex;justify-content:space-between;gap:20px;font-size:14px}
 .cart-total strong{font-weight:500}
 .cart-tax-note,.cart-storage-note{font-size:11px;color:var(--muted);line-height:1.65;margin-top:12px}
