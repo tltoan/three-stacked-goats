@@ -287,7 +287,7 @@ footer{min-height:344px}
   line-height: 1.2;
   white-space: nowrap;
 }
-.journal-site .product-price strong {
+.journal-site .refill-price strong {
   font-family: "Geist Pixel Circle", var(--font-text);
   font-weight: 400;
 }
