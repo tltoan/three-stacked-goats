@@ -1,10 +1,10 @@
-import {PAPER_TYPES,PAPER_COLORS,PACK_PRICE,STORAGE_KEY,freshPack,validPack,setPaper,setColor,packText} from './config-state.mjs?v=2';
+import {PAPER_TYPES,PAPER_COLORS,PACK_PRICE,STORAGE_KEY,freshPack,validPack,setPaper,setColor} from './config-state.mjs?v=2';
 import {bindPurchase} from '../commerce/cart.js';
 
 const scope=document.getElementById('refills');
 const $=selector=>scope.querySelector(selector),$$=selector=>[...scope.querySelectorAll(selector)];
-let state=freshPack(),activeBook=0,lastAction='initial',storageAvailable=true;
-try{const saved=localStorage.getItem(STORAGE_KEY);if(saved)state=validPack(JSON.parse(saved));}catch{storageAvailable=false;}
+let state=freshPack(),activeBook=0,lastAction='initial';
+try{const saved=localStorage.getItem(STORAGE_KEY);if(saved)state=validPack(JSON.parse(saved));}catch{}
 const listeners=new Set();
 const snapshot=()=>({books:[...state.books],colors:[...state.colors],activeBook,lastAction});
 function emit(reason){lastAction=reason;for(const listener of listeners)listener({...snapshot(),reason});}
@@ -43,14 +43,7 @@ function render(){
   $('#refill-paper-title').textContent={blank:'For my artists.',lined:'For my writers.',dotted:'For my polymaths.'}[type];
   $('#refill-paper-description').textContent=PAPER_TYPES[type].description;
   drawPaper(type,color);
-  $('#refill-summary').replaceChildren(...state.books.map((type,i)=>{
-    const li=document.createElement('li'),sheet=document.createElement('span'),copy=document.createElement('span'),number=document.createElement('span');
-    sheet.className='mini-sheet';sheet.style.background=PAPER_COLORS[state.colors[i]].hex;sheet.setAttribute('aria-hidden','true');
-    copy.textContent=`${PAPER_TYPES[type].label} · ${PAPER_COLORS[state.colors[i]].label}`;number.textContent=`Book ${i+1}`;
-    li.append(sheet,copy,number);return li;
-  }));
   $$('[data-refill-price]').forEach(el=>el.textContent=`$${PACK_PRICE}`);
-  $('#refill-save-note').textContent=storageAvailable?'Your choices stay saved on this device.':'Your choices are kept while this page is open.';
 }
 function select(index,focus=false){
   if(!Number.isInteger(index)||index<0||index>2)return;
@@ -71,7 +64,7 @@ $$('[data-refill-book]').forEach(el=>{
 });
 $$('[data-refill-model-book]').forEach(el=>el.addEventListener('click',()=>selectFromModel(Number(el.dataset.refillModelBook))));
 function savePaperChoice(){
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));storageAvailable=true;}catch{storageAvailable=false;}
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch{}
   render();emit('paper');announce(`Book ${activeBook+1} changed to ${PAPER_TYPES[state.books[activeBook]].label} ${PAPER_COLORS[state.colors[activeBook]].label.toLowerCase()} pages.`);
 }
 $$('[data-refill-format]').forEach(el=>el.addEventListener('click',()=>{
@@ -82,11 +75,6 @@ $$('[data-refill-color]').forEach(el=>el.addEventListener('click',()=>{
   state=setColor(state,activeBook,el.dataset.refillColor);
   savePaperChoice();
 }));
-$('#save-refill').addEventListener('click',()=>{
-  const blob=new Blob([packText(state)],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
-  link.href=url;link.download='three-stacked-goats-refill-pack.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-  announce('Your refill pack selection has been downloaded.');$('#refill-save-note').textContent='Your combination has been downloaded.';
-});
 render();
 const refreshPurchase=bindPurchase(document.getElementById('add-refill'),()=>({product:'refill',books:state.books.map((type,i)=>({type,color:state.colors[i]})),quantity:1}));
 listeners.add(refreshPurchase);

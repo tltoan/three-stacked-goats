@@ -69,7 +69,11 @@ import { dockKeyframes, sourceLogoBox, fittedLogoBox, DOCK_DURATION, TAKEOFF_OFF
     });
     video.style.visibility = 'hidden';
     revealTimer = setTimeout(() => root.classList.add('intro-landing'), DOCK_DURATION * TAKEOFF_OFFSET);
-    Promise.all(flights).then(finish).catch(() => {});
+    Promise.all(flights).then(() => {
+      if (finished) return;
+      root.classList.add('wordmark-writing');
+      finish();
+    }, () => {});
   }
 
   function checkFrame(now, metadata) {

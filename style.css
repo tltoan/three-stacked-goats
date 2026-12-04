@@ -112,6 +112,7 @@ footer{min-height:344px}
 .refill-product>.model-stage{grid-row:1}
 .refill-product>.configurator{padding-top:40px}
 .configurator>.product-kicker{font-size:13px;color:var(--muted);margin:0 0 15px}
+.refill-purchase{margin-top:28px}.refill-purchase .button{width:100%}.refill-purchase .purchase-note{font-size:11px;line-height:1.65;color:var(--muted);margin-top:12px}
 .refill-price{display:flex;align-items:baseline;justify-content:space-between;gap:17px;margin-top:24px!important}
 .configurator>.refill-specs{font-size:13px;line-height:1.6;color:var(--muted);margin-top:20px}
 .refill-product .books-heading{margin-top:32px}
@@ -195,15 +196,20 @@ footer{min-height:344px}
  .journal-site .product-story>.configurator,.journal-site .product-story>.paper-story{padding-left:0}
 }
 
-/* Figma 162:405: centered Inkheart lockup. */
+/* The goat stack and lettering overlap within the centered Figma lockup. */
 .journal-site .centered-header{display:flex;justify-content:center;align-items:flex-start;height:183px;min-height:183px;margin:0;padding:0;gap:0;flex-wrap:nowrap}
-.centered-header .script-wordmark{position:relative;display:block;width:202px;height:164px;margin:0;color:#000}
-.centered-header .script-wordmark:hover{color:#000}
+.centered-header .script-wordmark{position:relative;display:block;width:202px;height:164px;margin:0}
 .script-wordmark .wordmark-icon{position:absolute;left:72px;top:30px;width:58px;height:114px}
-.script-wordmark span{position:absolute;display:block;font-family:"Inkheart",serif;font-size:50px;font-weight:400;font-style:normal;line-height:41.664px;letter-spacing:-.992px;white-space:nowrap}
-.script-wordmark .wordmark-stacked{left:0;top:71px}
-.script-wordmark .wordmark-goats{left:56px;top:110.328px}
-.script-wordmark .wordmark-three{left:119px;top:33px;font-size:100px}
+.script-wordmark .wordmark-lettering{position:absolute;left:72px;top:30px;width:162px;height:auto;overflow:visible}
+.intro-pending .wordmark-lettering{visibility:hidden}
+.wordmark-strokes{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+ .wordmark-writing .wordmark-strokes{visibility:visible}
+ .wordmark-writing .wordmark-strokes path{stroke-dasharray:1;animation:write-header-wordmark .9s cubic-bezier(.35,.14,.66,.91) both}
+ .wordmark-writing .wordmark-finished{animation:finish-header-wordmark .9s step-end both}
+}
+@keyframes write-header-wordmark{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes finish-header-wordmark{from{opacity:0}to{opacity:1}}
 .configurator>.journal-price{display:flex;align-items:baseline;justify-content:space-between;gap:17px;margin-top:24px}
 
 /* One viewport overlay keeps the dot grid aligned while everything scrolls beneath it. */

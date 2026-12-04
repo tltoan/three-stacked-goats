@@ -26,8 +26,7 @@ paper in Ivory, Blue, or Black. Selecting a book unties the pack, separates the 
 three before framing the selected spread at a readable size. The thumbnail row
 switches between individual books on desktop and mobile. The Tied pack control closes and reties them. Choices are saved locally under `3sg-refill-pack-v1`, separately from the
 journal configuration. Add to cart captures each booklet's type and color on
-its own Shopify order item. The secondary Download action only saves a text
-copy; it does not place an order. See [commerce/README.md](commerce/README.md)
+its own Shopify order item. See [commerce/README.md](commerce/README.md)
 for store configuration, verification, and remaining merchant launch setup.
 
 `refill/app.js` connects the shared site controls to `refill/viewer.js`. The viewer

@@ -6,7 +6,7 @@
   <title>Three Stacked Goats — Keep your interests close</title>
   <meta name="description" content="A passport size leather cased journal, with three refillable books.">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=51">
+  <link rel="stylesheet" href="./style.css?v=54">
   <link rel="stylesheet" href="./commerce/cart.css?v=2">
   <link rel="stylesheet" href="./journal-pages/journal.css?v=1">
   <link rel="preload" href="./journal-pages/assets/open-journal.png" as="image">
@@ -16,10 +16,10 @@
   <link rel="preload" href="./assets/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
   <script type="importmap">{"imports":{"three":"./assets/three.module.js","three/addons/controls/OrbitControls.js":"./assets/OrbitControls.js","three/addons/geometries/RoundedBoxGeometry.js":"./assets/RoundedBoxGeometry.js"}}</script>
   <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro-pending");</script>
-  <script type="module" src="./intro.js?v=6"></script>
+  <script type="module" src="./intro.js?v=7"></script>
   <script type="module" src="./home.js?v=4"></script>
   <script type="module" src="./app.js?v=38"></script>
-  <script type="module" src="./refill/app.js?v=9"></script>
+  <script type="module" src="./refill/app.js?v=10"></script>
 </head>
 <body class="journal-site">
   <div class="logo-intro" id="logo-intro" role="dialog" aria-modal="true" aria-label="Three Stacked Goats introduction" tabindex="-1">
@@ -29,10 +29,36 @@
   <a class="skip-link" href="#build">Skip to configurator</a>
   <header class="site-header centered-header">
     <a class="wordmark script-wordmark" href="./" aria-label="Three Stacked Goats home">
-      <img class="wordmark-icon" src="./assets/figma/home-162-405/goat-mark.svg" alt="" width="58" height="114">
-      <span class="wordmark-goats" aria-hidden="true">Goats</span>
-      <span class="wordmark-stacked" aria-hidden="true">Stacked</span>
-      <span class="wordmark-three" aria-hidden="true">3</span>
+      <img class="wordmark-icon" src="./assets/figma/logo-31-2/header-goat-mark.svg" alt="" width="58" height="114">
+      <svg class="wordmark-lettering" viewBox="128 77 1154 852" aria-hidden="true" focusable="false">
+        <defs>
+          <mask id="header-ink" maskUnits="userSpaceOnUse" x="0" y="0" width="1250" height="950">
+            <g class="wordmark-strokes" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
+              <path pathLength="1" stroke-width="37" d="M550 137 Q590 140 614 136 C600 150 568 157 557 185 C551 194 575 203 570 222 C568 244 536 263 508 267 Q481 270 487 249"/>
+              <path pathLength="1" stroke-width="28" d="M704 280 C664 275 612 282 592 311 C556 366 592 400 656 394 C699 388 794 346 809 305 C829 249 778 279 755 298"/>
+              <path pathLength="1" stroke-width="43" d="M755 298 C720 324 704 364 661 412 C628 462 579 523 538 520 C504 516 484 490 487 453 C489 422 509 399 531 393 C569 389 578 419 588 444"/>
+              <path pathLength="1" stroke-width="22" d="M792 390 C778 407 756 436 739 460 C716 495 737 500 769 464"/>
+              <path pathLength="1" stroke-width="14" d="M750 419 Q772 417 795 417"/>
+              <path pathLength="1" stroke-width="24" d="M839 439 C815 424 790 453 783 470 C771 496 803 490 826 466 L851 436 C825 470 804 502 857 469"/>
+              <path pathLength="1" stroke-width="23" d="M917 447 C932 421 899 436 883 451 C854 477 873 510 921 466"/>
+              <path pathLength="1" stroke-width="23" d="M922 486 C957 442 997 394 1024 378 C1063 355 1046 401 988 420 C962 435 941 457 937 467 C965 444 995 430 1001 438 C1007 450 969 450 968 478 C964 500 995 478 1007 464"/>
+              <path pathLength="1" stroke-width="20" d="M1020 465 C1043 466 1079 441 1062 433 C1047 426 1013 457 1014 481 C1012 503 1049 485 1066 468"/>
+              <path pathLength="1" stroke-width="24" d="M1129 439 C1109 423 1082 451 1077 472 C1068 500 1096 490 1124 463 C1153 434 1168 397 1201 371 C1165 411 1142 448 1123 472 C1104 497 1133 491 1156 465"/>
+              <path pathLength="1" stroke-width="24" d="M298 325 C229 354 161 399 152 452 C144 490 166 525 199 530 Q229 538 245 508"/>
+              <path pathLength="1" stroke-width="65" d="M245 508 C267 454 313 353 373 302 C404 283 439 256 452 270 C475 290 464 347 444 379 C412 436 350 479 291 507 C258 525 235 559 241 624 C245 671 254 709 281 694 C341 674 403 559 433 477 C422 545 391 647 363 724 C342 779 315 845 257 867 C222 886 199 863 199 824 Q201 794 241 760"/>
+              <path pathLength="1" stroke-width="30" d="M509 601 C483 594 452 630 443 658 C423 715 462 697 494 672 C520 651 530 608 511 599 C522 611 516 641 530 645 Q539 649 548 642"/>
+              <path pathLength="1" stroke-width="43" d="M650 605 C624 582 578 616 565 649 C542 701 573 699 604 677 C643 648 660 617 687 598 C667 619 640 653 633 673 C623 708 663 684 689 657"/>
+              <path pathLength="1" stroke-width="36" d="M836 518 C803 548 757 608 732 651 C696 720 749 703 791 653"/>
+              <path pathLength="1" stroke-width="19" d="M758 573 Q797 573 838 568"/>
+              <path pathLength="1" stroke-width="35" d="M900 570 C892 603 862 625 828 642 C804 654 791 679 810 692 C831 705 873 679 882 651 C889 626 882 593 900 570"/>
+            </g>
+            <rect class="wordmark-finished" width="1250" height="950" fill="white"/>
+          </mask>
+        </defs>
+        <g transform="translate(75 46)">
+          <image href="./assets/figma/logo-31-2/wordmark-ink.png" width="1250" height="950" mask="url(#header-ink)"/>
+        </g>
+      </svg>
     </a>
     <button class="cart-toggle" type="button" data-open-cart aria-label="Open cart, 0 items" aria-haspopup="dialog" aria-controls="cart-dialog">Cart <span data-cart-count>0</span></button>
   </header>
@@ -141,12 +167,15 @@
           <div class="paper-preview-wrap"><canvas id="refill-paper-preview" width="400" height="500" role="img" aria-label="Blank ivory paper preview for Book 1"></canvas><div><h3 id="refill-paper-title">For my artists.</h3><p id="refill-paper-description">Open space for sketches, loose thoughts, and whatever comes next.</p></div></div>
         </div>
         <a class="mobile-preview-link" href="#refill-model-stage">View your refill pack in 3D ↑</a>
-        <div class="combination"><h3>Your refill pack</h3><p>Three books · <span data-refill-price>$10</span></p><ol id="refill-summary"></ol><button class="button primary" id="add-refill" type="button">Add to cart — $10</button><p class="purchase-note">Hand assembled to order. Ships within 2–3 weeks of purchase. Delivery time is additional.</p><button class="download-selection" id="save-refill" type="button">Download your combination ↓</button><p class="save-note" id="refill-save-note">Your choices stay saved on this device.</p></div>
+        <div class="refill-purchase">
+          <button class="button primary" id="add-refill" type="button">Add to cart — $10</button>
+          <p class="purchase-note">Hand assembled to order. Ships within 2–3 weeks of purchase. Delivery time is additional.</p>
+        </div>
         <p class="sr-only" id="refill-selection-status" role="status" aria-live="polite"></p>
       </section>
     </section>
     <section class="origin" id="story">
-      <div class="origin-intro"><h2>It starts with carrying it.</h2><p>I used to carry around 3 different note books, one for work, school, and art. I found it hard to keep up with all of it, and I liked to sketch on colored paper, but I couldn’t find any on the market for a multi color travelers journal.</p></div>
+      <div class="origin-intro"><h2>It starts with carrying it.</h2><p>I used to carry three notebooks: one for work, one for school, and one for art. They were hard to keep track of, and I wanted a traveler’s journal I could sketch in on colored paper. When I couldn’t find one that fit, I made my own: three small books in one leather cover.</p></div>
       <div id="paper-examples" class="reference-gallery" aria-label="Journal photo gallery">
         <div class="gallery-column"><figure><img src="./assets/figma/imgPhoto.png" alt="The worn brown leather cover of my personal journal" width="1200" height="1600" loading="lazy"><figcaption>the cover that goes everywhere.</figcaption></figure><figure class="photo-short"><img src="./assets/figma/imgPhoto1.png" alt="My journal spine showing its elastic and brass fitting" width="900" height="1200" loading="lazy"><figcaption>a simple, flexible spine.</figcaption></figure></div>
         <div class="gallery-column"><figure class="photo-square"><img src="./assets/figma/imgPhoto2.png" alt="The open leather cover and a removable kraft-covered book" width="900" height="1200" loading="lazy"><figcaption>small books, held together.</figcaption></figure><figure class="photo-short"><img src="./assets/figma/imgPhoto3.png" alt="An open sketchbook page in my personal journal" width="900" height="1200" loading="lazy"><figcaption>a place to put a thought.</figcaption></figure></div>
