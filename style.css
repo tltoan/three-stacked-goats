@@ -401,3 +401,74 @@ footer{min-height:344px}
   white-space: normal;
   font-size: 11px;
 }
+
+/* Support pages share the storefront type, gutter, and fixed dot grid. */
+.policy-header {
+  padding: 24px var(--page-gutter);
+}
+.policy-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  font-size: 13px;
+}
+.policy-home:hover span { text-decoration: underline; }
+.policy-main {
+  min-height: 55svh;
+  padding-block: clamp(28px, 5vw, 72px) clamp(72px, 10vw, 140px);
+}
+.policy-main h1 {
+  font-size: clamp(44px, 8vw, 112px);
+  line-height: .98;
+  margin-block-end: clamp(32px, 5vw, 72px);
+}
+.policy-layout {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 3fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 88px);
+}
+.policy-nav {
+  display: grid;
+  gap: 4px;
+  max-width: 270px;
+}
+.policy-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: var(--control-radius);
+}
+.policy-nav a:hover { background: var(--surface); }
+.policy-nav a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.policy-copy {
+  max-width: 72ch;
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.policy-copy h2 {
+  font-size: clamp(24px, 3vw, 36px);
+  margin-block: 1.25em .5em;
+}
+.policy-copy > :first-child { margin-block-start: 0; }
+.policy-copy p + p,
+.policy-copy ul { margin-block-start: 1em; }
+.policy-copy ul { padding-inline-start: 1.5em; }
+.policy-copy li + li { margin-block-start: .45em; }
+.policy-copy a { text-decoration: underline; text-underline-offset: .2em; }
+.policy-source {
+  display: inline-block;
+  margin-block-start: 32px;
+  font-size: 12px;
+}
+@media (max-width: 700px) {
+  .policy-layout { grid-template-columns: minmax(0, 1fr); }
+  .policy-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+}
