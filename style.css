@@ -206,6 +206,20 @@ footer{min-height:344px}
 .script-wordmark .wordmark-three{left:119px;top:33px;font-size:100px}
 .configurator>.journal-price{display:flex;align-items:baseline;justify-content:space-between;gap:17px;margin-top:24px}
 
+/* One viewport overlay keeps the dot grid aligned while everything scrolls beneath it. */
+@media screen{
+ .journal-site{--paper-grid-step:clamp(96px,8vw,144px)}
+ .journal-site::after{
+  content:"";position:fixed;inset:0;z-index:9;pointer-events:none;
+  background-image:radial-gradient(circle,#fff 1px,transparent 1.4px);
+  background-size:var(--paper-grid-step) var(--paper-grid-step);background-position:center 28px;
+  mix-blend-mode:difference;opacity:.28;
+ }
+}
+@media screen and (max-width:700px){
+ .journal-site{--paper-grid-step:72px}
+}
+
 /* The photographic journal shares the homepage, above both product customizers. */
 .journal-site .journal-hero{max-width:1280px;margin:0 auto 96px;padding-top:28px}
 .journal-hero .book-visual[data-state="loading"],.journal-hero .book-visual[data-state="ready"]{visibility:hidden}
