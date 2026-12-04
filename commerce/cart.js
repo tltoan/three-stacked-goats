@@ -1,6 +1,7 @@
+import {createBookSummary} from '../book-summary.mjs';
 import {SHOPIFY} from './config.mjs';
 import {createShopifyClient} from './shopify.mjs';
-import {CART_STORAGE_KEY, DISPATCH, PRODUCTS, MAX_QUANTITY, normalizeItem, addItem, restoreCart, bookSelectionLabel, coverLabel, variantFor, checkoutLines} from './cart-model.mjs';
+import {CART_STORAGE_KEY, DISPATCH, PRODUCTS, MAX_QUANTITY, normalizeItem, addItem, restoreCart, paperLabel, colorLabel, coverLabel, variantFor, checkoutLines} from './cart-model.mjs';
 
 const dialog = document.getElementById('cart-dialog');
 const list = document.getElementById('cart-items');
@@ -58,11 +59,10 @@ function cartLine(item, index) {
   remove.addEventListener('click', () => updateQuantity(index, 0)); heading.append(remove); row.append(heading);
   if (item.cover) row.append(node('p', `${coverLabel(item.cover)} leather`, 'cart-cover'));
   const books = node('ol', undefined, 'cart-books');
-  item.books.forEach((book, i) => {
-    const entry = node('li');
-    const swatch = node('span', undefined, `cart-swatch ${book.color}`); swatch.setAttribute('aria-hidden','true');
-    entry.append(swatch, node('span',`Book ${i + 1}`), node('span',bookSelectionLabel(item.product,book))); books.append(entry);
-  }); row.append(books);
+  books.append(...item.books.map((book, i) =>
+    createBookSummary(i, book, paperLabel(item.product, book.type), colorLabel(item.product, book.color))
+  ));
+  row.append(books);
   const bottom = node('div', undefined, 'cart-line-bottom'), controls = node('div', undefined, 'cart-quantity');
   const less = node('button','−'), more = node('button','+');
   less.type = more.type = 'button';

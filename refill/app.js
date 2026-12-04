@@ -1,5 +1,5 @@
 import {PAPER_TYPES,PAPER_COLORS,PACK_PRICE,STORAGE_KEY,freshPack,validPack,setPaper,setColor} from './config-state.mjs?v=2';
-import {bindPurchase} from '../commerce/cart.js';
+import {bindPurchase} from '../commerce/cart.js?v=2';
 
 const scope=document.getElementById('refills');
 const $=selector=>scope.querySelector(selector),$$=selector=>[...scope.querySelectorAll(selector)];
@@ -82,7 +82,7 @@ const configurator={getState:snapshot,selectFromModel,subscribe(listener){listen
 // Keep the third WebGL scene dormant until the refill product is close to view.
 const observer=new IntersectionObserver(entries=>{
   if(!entries.some(entry=>entry.isIntersecting))return;observer.disconnect();
-  import('./viewer.js?v=8').then(({createRefillViewer})=>createRefillViewer(scope,configurator)).then(()=>{
+  import('./viewer.js?v=10').then(({createRefillViewer})=>createRefillViewer(scope,configurator)).then(()=>{
     $$('[data-refill-view],#refill-reset').forEach(el=>el.disabled=false);
   }).catch(error=>{
     console.error('Refill preview unavailable:',error);

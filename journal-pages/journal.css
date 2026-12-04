@@ -10,7 +10,7 @@
 .journal-pages .page-hit{position:absolute;top:3%;height:94%;width:48%;padding:0;background:none;touch-action:pan-y}
 .journal-pages .page-hit.left{left:2%;cursor:w-resize}
 .journal-pages .page-hit.right{right:2%;cursor:e-resize}
-.journal-pages .page-hit:focus-visible{outline-offset:-16px;border-radius:10px}
+.journal-pages .page-hit:focus-visible{outline-offset:-16px;border-radius:5px}
 .journal-pages .page-hit:disabled{cursor:default}
 .journal-pages .arrow{display:grid;place-items:center;width:56px;height:64px;padding:12px;opacity:.65;transition:opacity .2s,transform .2s}
 .journal-pages .arrow svg{width:20px;height:40px;fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}

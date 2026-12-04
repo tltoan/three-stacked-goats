@@ -427,10 +427,6 @@ try{
     if(lastBusy!==busy){stage.setAttribute('aria-busy',String(busy));lastBusy=busy;}
     if(lastPhase!==motion.phase){
       stage.dataset.phase=motion.phase;lastPhase=motion.phase;
-      const copy=goalUnpack===1?{'loosening':'Loosening the tie…','unwrapping':'Pulling the tie free…','setting-tie-down':'Setting the tie aside…','laying-out':'Laying out the booklets…','opening':'Opening your pages…'}:{'loosening':'Finishing the knot…','unwrapping':'Wrapping the stack…','setting-tie-down':'Picking up the tie…','laying-out':'Stacking the booklets…','opening':'Closing the booklets…'};
-      const status=scope.querySelector('#refill-view-status');
-      status.textContent=copy[motion.phase]||(motion.phase==='open'?'':compactLayout.matches?'Drag sideways to rotate':'Drag to explore');
-      status.parentElement.hidden=!status.textContent;
     }
     const canSelect=unpack===1&&goalUnpack===1;
     labels.hidden=!canSelect;

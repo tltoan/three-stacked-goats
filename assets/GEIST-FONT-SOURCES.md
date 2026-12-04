@@ -10,3 +10,5 @@ Both files are unmodified, self-hosted WOFF2 assets with their matching SIL OFL 
 Official announcement: https://vercel.com/blog/introducing-geist-serif
 
 Copied from existing locally verified official releases; the hashes agree with their recorded provenance. No live font CDN is required.
+
+Geist Pixel Circle is vendored from the [official Geist repository](https://github.com/vercel/geist-font/tree/main/fonts/GeistPixel/webfonts). See `geist-pixel-OFL.txt` for its license.

@@ -1,3 +1,5 @@
+import {createBookSummary} from './book-summary.mjs';
+
 const COLORS={ivory:'#eeeadd',blue:'#274abb',black:'#242424'};
 const LABELS={black:'Black',brown:'Brown',olive:'Olive',sketch:'Sketch',lined:'Lined',dotted:'Dotted'};
 const PAPER_LABELS={ivory:'Ivory',blue:'Cobalt',black:'Charcoal'};
@@ -22,7 +24,12 @@ function renderPaperDescription(type){
     paragraph.replaceChildren(text.slice(0,start),emphasis,text.slice(start+phrase.length));
   }
 }
-function render(){const b=state.inserts[activeBook];$$('[data-leather]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.leather===state.leather));$('#cover-name').textContent=LABELS[state.leather];$('#model-label').textContent=LABELS[state.leather]+' leather';$$('[data-book]').forEach((el,i)=>{el.setAttribute('aria-selected',i===activeBook);el.tabIndex=i===activeBook?0:-1;el.querySelector('small').textContent=LABELS[state.inserts[i].type];});$('#book-panel').setAttribute('aria-labelledby','book-tab-'+activeBook);$$('[data-format]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.format===b.type));$$('[data-paper]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.paper===b.color));$('#paper-color-name').textContent=PAPER_LABELS[b.color];$('#paper-title').textContent=COPY[b.type][0];renderPaperDescription(b.type);$('#combination-cover').textContent=LABELS[state.leather]+' leather cover';$('#combination-books').replaceChildren(...state.inserts.map((book,i)=>{const li=document.createElement('li'),swatch=document.createElement('span'),text=document.createElement('span'),number=document.createElement('span');swatch.className='mini-sheet';swatch.style.background=COLORS[book.color];text.textContent=LABELS[book.type]+' · '+PAPER_LABELS[book.color];number.textContent='Book '+(i+1);li.append(swatch,text,number);return li;}));drawPaper();viewer?.setState({...state,activeInsert:activeBook});try{localStorage.setItem('3sg-concept',JSON.stringify(state));}catch{}}
+function renderCombinationBooks(){
+  $('#combination-books').replaceChildren(...state.inserts.map((book, index)=>
+    createBookSummary(index, book, LABELS[book.type], PAPER_LABELS[book.color])
+  ));
+}
+function render(){const b=state.inserts[activeBook];$$('[data-leather]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.leather===state.leather));$('#cover-name').textContent=LABELS[state.leather];$('#model-label').textContent=LABELS[state.leather]+' leather';$$('[data-book]').forEach((el,i)=>{el.setAttribute('aria-selected',i===activeBook);el.tabIndex=i===activeBook?0:-1;el.querySelector('small').textContent=LABELS[state.inserts[i].type];});$('#book-panel').setAttribute('aria-labelledby','book-tab-'+activeBook);$$('[data-format]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.format===b.type));$$('[data-paper]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.paper===b.color));$('#paper-color-name').textContent=PAPER_LABELS[b.color];$('#paper-title').textContent=COPY[b.type][0];renderPaperDescription(b.type);$('#combination-cover').textContent=LABELS[state.leather]+' leather cover';renderCombinationBooks();drawPaper();viewer?.setState({...state,activeInsert:activeBook});try{localStorage.setItem('3sg-concept',JSON.stringify(state));}catch{}}
 function changeView(view){currentView=view;viewer?.setView(view);$$('[data-view]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.view===view));}
 $$('[data-leather]').forEach(el=>el.addEventListener('click',()=>{state.leather=el.dataset.leather;render();}));
 $$('[data-book]').forEach(el=>{el.addEventListener('click',()=>{activeBook=Number(el.dataset.book);render();if(viewer)changeView('open');});el.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();activeBook=e.key==='Home'?0:e.key==='End'?2:(activeBook+(e.key==='ArrowRight'?1:2))%3;render();$('#book-tab-'+activeBook).focus();if(viewer)changeView('open');});});
@@ -33,7 +40,7 @@ $('#reset-view').addEventListener('click',()=>{viewer?.reset();changeView('close
 $('#save-config')?.addEventListener('click',()=>{const text=['THREE STACKED GOATS','Your journal concept','',`Leather cover: ${LABELS[state.leather]}`,...state.inserts.map((b,i)=>`Book ${i+1}: ${LABELS[b.type]} / ${PAPER_LABELS[b.color]} paper`),'','Closed size: 5 in tall x 4 in wide (127 x 101.6 mm).','Capacity: three replaceable books.','Status: product concept, not an order.','Model proportions, material finish, paper weights, page counts, ruling/dots, attachment and writing compatibility require physical samples.','',`Reopen this combination: ${new URL('./',location.href).href}?${configurationParams()}`].join('\n');const blob=new Blob([text],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='three-stacked-goats-combination.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Your combination has been downloaded.');});
 render();
 if(document.getElementById('add-journal')){
-  const {bindPurchase}=await import('./commerce/cart.js');
+  const {bindPurchase}=await import('./commerce/cart.js?v=2');
   const refreshPurchase=bindPurchase(document.getElementById('add-journal'),()=>({product:'journal',cover:state.leather,books:state.inserts.map(book=>({...book})),quantity:1}));
   document.querySelectorAll('[data-leather]').forEach(button=>button.addEventListener('click',refreshPurchase));
 }
