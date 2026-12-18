@@ -25,7 +25,7 @@ const spreads = [
   {title:'Something worth keeping.',paper:'blue',ruling:'lined',wide:'ink-04',box:[75,53,1393,957],scale:.95},
 ];
 const paperTints = {blue:'#345fc8',black:'#2b3038'};
-let openImage,coverImage,textures=[],leafTextures=[],page=0,busy=true,frame=0,generation=0,landingAnimation;
+let openImage,coverImage,images,textures=[],leafTextures=[],page=0,busy=true,frame=0,generation=0,landingAnimation;
 let queuedDirection=0,intro=false,dragStart=null,suppressClick=false,entranceStarted=false;
 
 function loadImage(src){return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(new Error(`Could not load ${src}`));image.src=src;});}
@@ -89,10 +89,24 @@ function composeSpread(entry,images){
     p.globalCompositeOperation=entry.paper==='ivory'?'multiply':'source-over';
     p.drawImage(ink,0,0);p.restore();
   }
+  // Release the temporary ink canvas before allocating the leaf textures.
+  ink.width=ink.height=1;
   // Restore only the brown binding cord; the surrounding gutter keeps the paper's dye.
   p.drawImage(openImage,788,0,13,H,788,0,13,H);
   const leaves=[0,1].map(side=>{const leaf=makeCanvas(),l=leaf.getContext('2d');paperOutline(l,side);l.clip();l.drawImage(c,0,0);return leaf;});
   return {spread:c,leaves};
+}
+function prepareSpread(index) {
+  if(textures[index])return;
+  const composed=composeSpread(spreads[index],images);
+  textures[index]=composed.spread;
+  leafTextures[index]=composed.leaves;
+}
+function releaseSpread(index) {
+  if(index===0||!textures[index])return;
+  for(const surface of [textures[index],...leafTextures[index]])surface.width=surface.height=1;
+  delete textures[index];
+  delete leafTextures[index];
 }
 function drawStill(index=page){ctx.clearRect(0,0,W,H);ctx.drawImage(textures[index],0,0);book.dataset.page=String(index+1);}
 function lock(value){busy=value;controls.forEach(b=>b.disabled=value);if(replayButton)replayButton.disabled=value;book.setAttribute('aria-busy',String(value));}
@@ -166,13 +180,15 @@ function drawTurn(from,to,progress,direction){
 function turn(direction){
   if(busy){if(!intro)queuedDirection=direction;return;}
   const next=(page+direction+spreads.length)%spreads.length;
-  if(reduced.matches){page=next;drawStill();updateCaption();return;}
+  const from=page;
+  try{prepareSpread(next);}catch(error){console.error('Could not prepare journal spread',error);return;}
+  if(reduced.matches){page=next;drawStill();updateCaption();releaseSpread(from);return;}
   lock(true);book.dataset.state='turning';const token=++generation,start=performance.now();
   function tick(now){
     if(token!==generation)return;
     const p=clamp((now-start)/1050);drawTurn(page,next,ease(p),direction);
     if(p<1)frame=requestAnimationFrame(tick);
-    else{page=next;drawStill();updateCaption();book.dataset.state='open';lock(false);hint.textContent='Swipe, click, or use the arrow keys.';if(queuedDirection){const queued=queuedDirection;queuedDirection=0;turn(queued);}}
+    else{page=next;drawStill();updateCaption();releaseSpread(from);book.dataset.state='open';lock(false);hint.textContent='Swipe, click, or use the arrow keys.';if(queuedDirection){const queued=queuedDirection;queuedDirection=0;turn(queued);}}
   }
   frame=requestAnimationFrame(tick);
 }
@@ -261,7 +277,7 @@ function finishOpening(){
 }
 async function replayOpening(){
   const token=++generation;cancelAnimationFrame(frame);queuedDirection=0;intro=true;lock(true);
-  page=0;updateCaption();book.dataset.state='landing';hint.textContent='Click a page, or use the arrow keys.';
+  releaseSpread(page);page=0;updateCaption();book.dataset.state='landing';hint.textContent='Click a page, or use the arrow keys.';
   if(reduced.matches){finishOpening();return;}
   // The landing and opening share their first frame, including the cover's exact bounds.
   drawOpening(0);
@@ -316,8 +332,8 @@ try{
     loadImage(new URL('./assets/closed-journal.png',import.meta.url).href),
     ...names.map(name=>loadImage(new URL(`${name}.png`,artRoot).href))
   ]);
-  [openImage,coverImage]=loaded;const images=Object.fromEntries(names.map((name,i)=>[name,loaded[i+2]]));
-  for(const entry of spreads){const composed=composeSpread(entry,images);textures.push(composed.spread);leafTextures.push(composed.leaves);}
+  [openImage,coverImage]=loaded;images=Object.fromEntries(names.map((name,i)=>[name,loaded[i+2]]));
+  prepareSpread(0);
   openingBack=makeCanvas();openingBack.getContext('2d').drawImage(textures[0],0,0,HALF,H,0,0,HALF,H);
   document.getElementById('loading').hidden=true;
   // Keep the canvas blank until the real entrance; the logo's page reveal happens first.

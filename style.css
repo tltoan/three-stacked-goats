@@ -27,9 +27,9 @@
 /* Full-screen logo intro, before the journal page. */
 .logo-intro{display:none}
 html.intro-pending{overflow:hidden}
-html.intro-pending #site-content{visibility:hidden}
-html.intro-pending .logo-intro{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#fbfdfd}
-.logo-intro video{display:block;width:100%;height:100%;max-height:100svh;object-fit:contain}
+html.intro-pending #site-content{pointer-events:none}
+html.intro-pending .logo-intro{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;mix-blend-mode:multiply}
+.logo-intro video{display:block;width:100%;height:100%;max-height:100svh;object-fit:contain;filter:grayscale(1) brightness(1.05)}
 .logo-intro:focus{outline:none}
 .site-header .wordmark:focus-visible{outline:none;text-decoration:none}.site-header .wordmark,.site-header .wordmark span{text-decoration:none}
 
@@ -40,10 +40,8 @@ html.intro-pending .logo-intro{position:fixed;inset:0;z-index:10000;display:grid
 
 /* Match the final video pose, then hop as one stack into the live header. */
 .intro-jumping-goats{position:fixed;z-index:10002;pointer-events:none;object-fit:contain;transform-origin:50% 100%;will-change:transform}
-html.intro-pending.intro-landing #site-content{visibility:visible;animation:intro-page-reveal .55s ease-out both}
-html.intro-landing .wordmark-icon{visibility:hidden}
+html.intro-pending .wordmark-icon{visibility:hidden}
 html.intro-pending.intro-landing .logo-intro{pointer-events:none;opacity:0;transition:opacity .22s ease-out}
-@keyframes intro-page-reveal{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.intro-jumping-goats{display:none}}
 
 .stage-top{flex-direction:column;align-items:flex-end;gap:8px}
@@ -472,3 +470,18 @@ footer{min-height:344px}
   .policy-layout { grid-template-columns: minmax(0, 1fr); }
   .policy-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
 }
+
+
+@media (max-width: 700px) {
+ .logo-intro video{transform:scale(2.6)}
+ .centered-header .script-wordmark{left:-52px;transform:scale(.9)}
+}
+@media (max-width: 360px) {
+ .centered-header .script-wordmark{transform:scale(.84)}
+}
+.journal-hero .journal-fallback{display:none}
+.journal-hero .book-visual[data-state="error"] .journal-fallback{
+ display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain
+}
+.journal-hero:has(.book-visual[data-state="error"]) .arrow,
+.journal-hero .book-visual[data-state="error"] #loading{visibility:hidden}

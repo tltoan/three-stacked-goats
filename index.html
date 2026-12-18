@@ -11,7 +11,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Three stacked goats in black on a white background">
   <link rel="icon" href="./assets/favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=67">
+  <link rel="stylesheet" href="./style.css?v=69">
   <link rel="stylesheet" href="./commerce/cart.css?v=3">
   <link rel="stylesheet" href="./journal-pages/journal.css?v=2">
   <link rel="preload" href="./journal-pages/assets/open-journal.png" as="image">
@@ -22,7 +22,7 @@
   <script type="importmap">{"imports":{"three":"./assets/three.module.js","three/addons/controls/OrbitControls.js":"./assets/OrbitControls.js","three/addons/geometries/RoundedBoxGeometry.js":"./assets/RoundedBoxGeometry.js"}}</script>
   <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro-pending");</script>
   <script type="module" src="./intro.js?v=8"></script>
-  <script type="module" src="./home.js?v=4"></script>
+  <script type="module" src="./home.js?v=5"></script>
   <script type="module" src="./app.js?v=42"></script>
   <script type="module" src="./refill/app.js?v=14"></script>
 </head>
@@ -73,6 +73,7 @@
       <div class="book-row">
         <button class="arrow previous" type="button" aria-label="Previous spread" disabled><svg viewBox="0 0 24 48" aria-hidden="true"><path d="M17 5 7 24l10 19"/></svg></button>
         <div class="book-visual" id="book" data-state="loading" tabindex="0" role="group" aria-label="Interactive journal. Click a page, swipe, or use the left and right arrow keys." aria-busy="true">
+          <img class="journal-fallback" src="./journal-pages/assets/closed-journal.png" width="1122" height="1402" alt="Closed brown leather Three Stacked Goats journal">
           <canvas id="journal" width="1586" height="992" role="img" aria-label="A brown leather journal opening to an illustrated blue dotted spread"></canvas>
           <button class="page-hit left" type="button" aria-label="Turn the left page back" disabled></button>
           <button class="page-hit right" type="button" aria-label="Turn the right page forward" disabled></button>

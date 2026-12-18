@@ -1,4 +1,4 @@
-import { startJournal } from './journal-pages/pages.js?v=7';
+import { startJournal } from './journal-pages/pages.js?v=8';
 
 // Let visitors see the landing: wait until the logo intro has revealed the homepage.
 let started=false;
