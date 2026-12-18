@@ -257,19 +257,13 @@ export function engravedBrass(base, geometry) {
   const bump = new THREE.CanvasTexture(canvas);
   bump.colorSpace = THREE.NoColorSpace; bump.anisotropy = 8;
   material.bumpMap = bump; material.bumpScale = .001;
-  Promise.all([0].map(n => new Promise((resolve, reject) => {
-    const image = new Image(); image.onload = () => resolve(image); image.onerror = reject;
-    image.src = new URL('./assets/logo-dock-body.svg', import.meta.url).href;
-  }))).then(images => {
-    const ink = document.createElement('canvas'); ink.width = 534; ink.height = 1074;
-    const draw = ink.getContext('2d'); images.forEach(image => draw.drawImage(image, 0, 0, 534, 1074));
-    const data = draw.getImageData(0,0,534,1074).data;
-    let x0=534,y0=1074,x1=0,y1=0;
-    for(let y=0;y<1074;y++) for(let x=0;x<534;x++) if(data[(y*534+x)*4+3]>100){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);}
-    // Cylinder circumference is about twice its height. Preserve the logo's
-    // proportions in physical space and leave a generous unmarked metal rim.
-    const height=410, width=height*(x1-x0+1)/(y1-y0+1);
-    ctx.drawImage(ink,x0,y0,x1-x0+1,y1-y0+1,512-width/2,51,width,height);
+  const image = new Image();
+  image.src = new URL('./assets/loader-goat-mark.png', import.meta.url).href;
+  image.decode().then(() => {
+    // The loader mark is already tightly cropped. Leave a metal rim around it.
+    const height = 410;
+    const width = height * image.naturalWidth / image.naturalHeight;
+    ctx.drawImage(image, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
     // Cut the actual sleeve surface inward. A softened mask makes a small
     // bevel at the lip; recomputed normals let it catch the moving light.
     const soft=document.createElement('canvas'); soft.width=1024; soft.height=512;
