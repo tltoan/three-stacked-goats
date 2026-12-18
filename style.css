@@ -472,7 +472,13 @@ footer{min-height:344px}
 }
 
 
+@keyframes mobile-intro-reveal {
+ from{opacity:0}
+ to{opacity:1}
+}
 @media (max-width: 700px) {
+ html.intro-pending:not(.intro-landing) #site-content{opacity:0}
+ html.intro-pending.intro-landing #site-content{animation:mobile-intro-reveal .55s ease-out both}
  .logo-intro video{transform:scale(2.6)}
  .centered-header .script-wordmark{left:-52px;transform:scale(.9)}
 }
