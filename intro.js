@@ -26,6 +26,58 @@ function destinationBox(box) {
   };
 }
 
+function showTransparentInk(video) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 960;
+  canvas.height = 540;
+  canvas.className = 'intro-ink';
+  canvas.setAttribute('aria-hidden', 'true');
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  if (!context) return;
+
+  let frameId;
+  let lastFrame = -1;
+  const hasVideoFrames = typeof video.requestVideoFrameCallback === 'function';
+
+  function stop() {
+    if (hasVideoFrames) video.cancelVideoFrameCallback(frameId);
+    else cancelAnimationFrame(frameId);
+    canvas.remove();
+    video.classList.remove('intro-video-source');
+  }
+
+  function draw() {
+    try {
+      const frame = Math.floor(video.currentTime * 12);
+      if (video.readyState >= 2 && (hasVideoFrames || frame !== lastFrame)) {
+        lastFrame = frame;
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+        const rgba = pixels.data;
+        // Keep the dark brushwork as alpha and let the live dot grid show through the paper.
+        for (let i = 0; i < rgba.length; i += 4) {
+          const luma = (rgba[i] * 54 + rgba[i + 1] * 183 + rgba[i + 2] * 19) / 256;
+          rgba[i] = rgba[i + 1] = rgba[i + 2] = 0;
+          rgba[i + 3] = (242 - luma) * 255 / 242;
+        }
+        context.putImageData(pixels, 0, 0);
+      }
+      schedule();
+    } catch {
+      stop();
+    }
+  }
+
+  function schedule() {
+    frameId = hasVideoFrames ? video.requestVideoFrameCallback(draw) : requestAnimationFrame(draw);
+  }
+
+  video.after(canvas);
+  video.classList.add('intro-video-source');
+  schedule();
+  return stop;
+}
+
 const root = document.documentElement;
 const intro = document.getElementById('logo-intro');
 const video = document.getElementById('logo-intro-video');
@@ -37,6 +89,7 @@ let watchdog;
 let revealTimer;
 let jumper;
 let flight;
+let stopInk;
 
 function finish() {
   if (finished) return;
@@ -44,6 +97,7 @@ function finish() {
   clearTimeout(watchdog);
   clearTimeout(revealTimer);
   video.pause();
+  stopInk?.();
   flight?.cancel();
   jumper?.remove();
   const restoreFocus = intro.contains(document.activeElement);
@@ -74,6 +128,8 @@ function jumpToHeader() {
   });
   document.body.append(jumper);
   video.style.visibility = 'hidden';
+  stopInk?.();
+  stopInk = undefined;
   flight = jumper.animate(dockKeyframes(start, destinationBox(box)), {
     duration: DOCK_DURATION,
     fill: 'both',
@@ -97,6 +153,7 @@ if (root.classList.contains('intro-pending')) {
   window.addEventListener('pagehide', finish, { once: true });
   window.addEventListener('resize', () => { if (flight) finish(); });
   watchdog = setTimeout(finish, 12000);
+  if (matchMedia('(max-width: 700px)').matches) stopInk = showTransparentInk(video);
   video.play()?.catch(finish);
 } else {
   finish();
