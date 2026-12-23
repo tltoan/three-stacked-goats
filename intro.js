@@ -100,11 +100,9 @@ function finish() {
   stopInk?.();
   flight?.cancel();
   jumper?.remove();
-  const restoreFocus = intro.contains(document.activeElement);
   content.inert = false;
   root.classList.remove('intro-landing', 'intro-pending');
   intro.remove();
-  if (restoreFocus) target.closest('a')?.focus({ preventScroll: true });
 }
 
 function jumpToHeader() {
@@ -145,7 +143,12 @@ function jumpToHeader() {
 if (root.classList.contains('intro-pending')) {
   content.inert = true;
   intro.focus({ preventScroll: true });
-  intro.addEventListener('keydown', event => { if (event.key === 'Escape') finish(); });
+  // Only move focus to the logo when a keyboard user dismisses the intro.
+  intro.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    finish();
+    target.closest('a')?.focus({ preventScroll: true });
+  });
   video.addEventListener('ended', jumpToHeader, { once: true });
   video.addEventListener('error', finish, { once: true });
   video.querySelector('source').addEventListener('error', finish, { once: true });
