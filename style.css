@@ -192,35 +192,68 @@ footer{min-height:344px}
  .journal-site .product-story>.configurator,.journal-site .product-story>.paper-story{padding-left:0}
 }
 
-/* The goat stack and lettering overlap within the centered Figma lockup. */
-.journal-site .centered-header{display:flex;justify-content:center;align-items:flex-start;height:183px;min-height:183px;margin:0;padding:0;gap:0;flex-wrap:nowrap}
-.centered-header .script-wordmark{position:relative;display:block;width:202px;height:164px;margin:0}
-.script-wordmark .wordmark-icon{position:absolute;left:72px;top:30px;width:58px;height:114px}
-.script-wordmark .wordmark-lettering{position:absolute;left:72px;top:30px;width:162px;height:auto;overflow:visible}
-.intro-pending .wordmark-lettering{visibility:hidden}
-.wordmark-strokes{visibility:hidden}
-@media(prefers-reduced-motion:no-preference){
- .wordmark-writing .wordmark-strokes{visibility:visible}
- .wordmark-writing .wordmark-strokes path{stroke-dasharray:1;animation:write-header-wordmark .9s cubic-bezier(.35,.14,.66,.91) both}
- .wordmark-writing .wordmark-finished{animation:finish-header-wordmark .9s step-end both}
+/* Bookplate artwork. Keep the stack separate for the existing intro landing. */
+.journal-site .centered-header {
+  display:flex;justify-content:center;align-items:flex-start;
+  height:183px;min-height:183px;margin:0;padding:0;gap:0;flex-wrap:nowrap;background:transparent;
 }
-@keyframes write-header-wordmark{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes finish-header-wordmark{from{opacity:0}to{opacity:1}}
-.configurator>.journal-price{display:flex;align-items:baseline;justify-content:space-between;gap:17px;margin-top:24px}
+.centered-header .script-wordmark {
+  position:relative;display:block;flex:none;width:237px;height:147px;
+  margin:0;top:11px;left:-24.5px;
+}
+.script-wordmark .wordmark-icon {
+  position:absolute;left:65.215px;top:5.975px;width:48.375px;height:83.246px;
+}
+.script-wordmark .wordmark-lettering {position:absolute;top:0;left:0}
+.site-header .script-wordmark:focus-visible {outline:2px solid var(--focus);outline-offset:4px}
+.intro-pending .wordmark-lettering {visibility:hidden}
+@media (prefers-reduced-motion:no-preference) {
+  .wordmark-writing .wordmark-lettering {animation:reveal-script .9s cubic-bezier(.35,.14,.66,.91) both}
+}
+@keyframes reveal-script {
+  from {clip-path:inset(0 100% 0 0)}
+  to {clip-path:inset(0)}
+}
 
-/* One viewport overlay keeps the dot grid aligned while everything scrolls beneath it. */
-@media screen{
- .journal-site{--paper-grid-step:clamp(96px,8vw,144px)}
- .journal-site::after{
-  content:"";position:fixed;inset:0;z-index:9;pointer-events:none;
-  background-image:radial-gradient(circle,#fff 1px,transparent 1.4px);
-  background-size:var(--paper-grid-step) var(--paper-grid-step);background-position:center 28px;
-  mix-blend-mode:difference;opacity:.28;
- }
+/* Body paint stays behind the artwork, model viewers and cart. */
+@media screen {
+  .journal-site {
+    --paper-line:rgb(32 71 154 / 8%);
+    background-color:#f9f7ef;
+    background-image:
+      linear-gradient(var(--paper-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
+    background-size:24px 24px;
+    background-position:center top;
+  }
+  .journal-site footer {
+    background:transparent;color:var(--ink);min-height:0;padding-block:34px 32px;
+  }
+  .journal-site .footer-brand {
+    display:block;position:relative;width:318px;height:218px;
+    max-width:none;margin:0 auto;
+  }
+  .journal-site .footer-brand img {position:absolute;max-width:none}
+  .footer-mark {top:9.47px;left:65.02px;width:72.04px;height:123.97px}
+  .footer-three {top:71.42px;left:35.03px}
+  .footer-stacked {top:110.4px;left:0}
+  .footer-goats {top:0;left:65.03px}
+  .journal-site .footer-meta {margin-top:0;border-top:1px solid #bcb6a8;padding-top:16px}
+  .journal-site .footer-policies a:hover {color:var(--link-hover)}
 }
-@media screen and (max-width:700px){
- .journal-site{--paper-grid-step:72px}
+@media screen and (max-width:700px) {
+  .journal-site .footer-brand {left:50%;margin:-20px 0 -15px -159px;transform:scale(.8)}
+  .journal-site .centered-header .script-wordmark {left:-22px;transform:scale(.86)}
 }
+@media screen and (max-width:400px) {
+  .journal-site .centered-header .script-wordmark {left:-30px;transform:scale(.73)}
+}
+@media screen and (max-width:340px) {
+  .journal-site .centered-header .script-wordmark {left:-36px;transform:scale(.66)}
+  .journal-site .footer-brand {transform:scale(.71)}
+}
+
+.configurator>.journal-price{display:flex;align-items:baseline;justify-content:space-between;gap:17px;margin-top:24px}
 
 /* The photographic journal shares the homepage, above both product customizers. */
 .journal-site .journal-hero{max-width:1280px;margin:0 auto 96px;padding-top:28px}
@@ -400,7 +433,7 @@ footer{min-height:344px}
   font-size: 11px;
 }
 
-/* Support pages share the storefront type, gutter, and fixed dot grid. */
+/* Support pages share the storefront type, gutter, and graph paper. */
 .policy-header {
   padding: 24px var(--page-gutter);
 }
@@ -482,10 +515,6 @@ footer{min-height:344px}
  .logo-intro video,.logo-intro .intro-ink{transform:scale(2.6)}
  .logo-intro .intro-video-source{opacity:0}
  .logo-intro .intro-ink{position:absolute;inset:0;width:100%;height:100%;max-height:100svh;object-fit:contain;pointer-events:none}
- .centered-header .script-wordmark{left:-52px;transform:scale(.9)}
-}
-@media (max-width: 360px) {
- .centered-header .script-wordmark{transform:scale(.84)}
 }
 .journal-hero .journal-fallback{display:none}
 .journal-hero .book-visual[data-state="error"] .journal-fallback{
